@@ -1,0 +1,55 @@
+.recap-neon { background:linear-gradient(145deg,#30216d,#085559); }
+.recap-sunset { background:linear-gradient(145deg,#803b59,#9a4a35); }
+.recap-midnight { background:linear-gradient(145deg,#263453,#292144); }
+.recap-annual { background:linear-gradient(145deg,#23446f,#70478a); }
+.recap-diary { background:linear-gradient(145deg,#634851,#6f5440); }
+.recap-timeline { background:linear-gradient(145deg,#315363,#465245); }
+.recap-dreamscape { background:linear-gradient(145deg,#57417e,#3e5390); }
+.recap-minimal { background:linear-gradient(145deg,#3e453b,#555246); }
+.recap-collage { background:linear-gradient(145deg,#743e4b,#724a42); }
+.player-neon .recap-scene-content { --flare:#9942e0; --glow:#19797c; }
+.player-sunset .recap-scene-content { --flare:#e18453; --glow:#92295a; }
+.player-midnight .recap-scene-content { --flare:#3c5481; --glow:#1d2544; }
+.player-annual .recap-scene-content { --flare:#7842c7; --glow:#197280; }
+.player-diary .recap-scene-content { --flare:#a56b53; --glow:#7b5c88; }
+.player-timeline .recap-scene-content { --flare:#518b8a; --glow:#48587b; }
+.player-dreamscape .recap-scene-content { --flare:#9d67d1; --glow:#815ec9; }
+.player-minimal .recap-scene-content { --flare:#626855; --glow:#393b36; }
+.player-collage .recap-scene-content { --flare:#ba5e64; --glow:#8c663d; }
+.player-neon .recap-layout-cover,.player-midnight .recap-layout-cover,.player-annual .recap-layout-cover,.player-diary .recap-layout-cover,.player-timeline .recap-layout-cover,.player-dreamscape .recap-layout-cover,.player-collage .recap-layout-cover { grid-template-columns:minmax(0,1fr) minmax(0,.85fr); background:radial-gradient(ellipse at 85% 18%,var(--flare),transparent 65%),linear-gradient(125deg,#161325,var(--glow)); }
+.recap-cover-image { width:min(100%,480px); margin:0 auto; overflow:hidden; position:relative; }
+.recap-cover-image img { width:100%; height:100%; display:block; object-fit:cover; }
+.player-neon .recap-cover-image { aspect-ratio:1; border-radius:50%; border:3px solid #6dffe7; box-shadow:0 0 0 14px #62e4cd35, 0 0 0 28px #d077f845,0 0 60px #8efae878; }
+.player-neon .recap-layout-cover h3 { color:#c4fff4; }
+.player-sunset .recap-layout-cover { align-content:end; background:#4a1c3b; }
+.player-sunset .recap-cover-image { position:absolute; inset:0; width:100%; z-index:-1; }
+.player-sunset .recap-cover-image:after { content:''; position:absolute; inset:0; background:linear-gradient(0deg,#251024f5 0%,#41213670 63%,#9b4e3e3d); }
+.player-sunset .recap-layout-cover .recap-emblem,.player-midnight .recap-layout-cover .recap-emblem,.player-annual .recap-layout-cover .recap-emblem,.player-diary .recap-layout-cover .recap-emblem,.player-timeline .recap-layout-cover .recap-emblem,.player-minimal .recap-layout-cover .recap-emblem,.player-collage .recap-layout-cover .recap-emblem { display:none; }
+.player-midnight .recap-cover-image { aspect-ratio:.78; max-height:64vh; border-radius:50% 50% 8px 8px / 35% 35% 8px 8px; border:1px solid #c6d5ffe0; }
+.player-midnight .recap-layout-cover h3 { font-family:Georgia,serif; font-style:italic; }
+.recap-cover-number { display:grid; place-items:center; color:#fff2a6; line-height:.85; }
+.recap-cover-number strong { font-size:clamp(65px,22vw,330px); letter-spacing:-.12em; padding-right:.12em; }
+.recap-cover-number span { margin-top:14px; font:600 13px var(--mono); text-transform:uppercase; letter-spacing:.15em; }
+.player-diary .recap-layout-cover .recap-prints { transform:rotate(5deg); }
+.player-diary .recap-prints figure { padding:7px 7px 9px; background:#fff7e7; }
+.recap-cover-dates { list-style:none; border-inline-start:1px solid #c2fff3; padding-left:16px; margin:0; }
+.recap-cover-dates li { display:grid; gap:4px; padding:11px 0; }
+.recap-cover-dates time { color:#c2fff3; font:500 12px var(--mono); }
+.recap-cover-dates span { font:500 clamp(15px,3vw,32px) var(--display); }
+.player-dreamscape .recap-layout-cover .recap-prints figure { border-radius:50%; overflow:hidden; padding:0; box-shadow:0 0 0 6px #ffd8f87a; background:#bb83cc; aspect-ratio:1; }
+.player-dreamscape .recap-layout-cover .recap-prints img { height:100%; }
+.player-dreamscape .recap-layout-cover .recap-prints figcaption { position:absolute; left:0; right:0; bottom:0; text-align:center; background:#201334c9; color:#fff; }
+.player-minimal .recap-layout-cover { background:#292d27; }
+.player-minimal .recap-layout-cover .recap-main-copy { width:100%; text-align:center; }
+.player-minimal .recap-layout-cover h3 { max-width:unset; font:400 clamp(52px,9vw,142px)/.98 Georgia,serif; }
+.player-minimal .recap-layout-cover p { margin-inline:auto; }
+.player-minimal .recap-layout-cover .recap-shapes,.player-collage .recap-layout-cover .recap-shapes { display:none; }
+.player-collage .recap-layout-cover .recap-prints { grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px; }
+.player-collage .recap-layout-cover .recap-prints figure { grid-column:auto; grid-row:auto; transform:none; }
+.player-collage .recap-layout-cover .recap-prints img { height:min(18vh,185px); }
+@media(max-width:760px) {
+  .player-sunset .recap-layout-cover { justify-content:flex-end; }
+  .player-neon .recap-cover-image,.player-midnight .recap-cover-image { width:min(56vw,28vh); }
+  .player-collage .recap-layout-cover .recap-prints img { height:9vh; }
+  .recap-cover-number strong { font-size:clamp(70px,27vw,150px); }
+}

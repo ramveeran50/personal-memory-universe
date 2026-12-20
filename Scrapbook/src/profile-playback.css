@@ -1,0 +1,10 @@
+.profile-photo-editor{display:flex;align-items:center;gap:14px}
+.profile-photo-editor>div:last-child{min-width:0;flex:1}
+.profile-photo-editor .text-button{margin-top:8px}
+.profile-photo-preview{display:grid;place-items:center;width:78px;height:78px;flex:none;border-radius:18px;overflow:hidden;background:color-mix(in srgb,var(--paper) 78%,var(--lime));color:var(--ink);border:1px solid var(--line)}
+.profile-photo-preview img{width:100%;height:100%;object-fit:cover}
+.profile-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(max-width:450px){.profile-fields{grid-template-columns:1fr}.profile-photo-preview{width:64px;height:64px}}
+.story-progress button[aria-current=step]::after{background:#ffffff66}
+.story-progress button:focus-visible{outline-offset:0}
+

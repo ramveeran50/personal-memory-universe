@@ -1,0 +1,68 @@
+.book-shelf { display:grid; grid-template-columns:repeat(auto-fill,minmax(185px,1fr)); gap:clamp(18px,4vw,38px); }
+.shelf-item { display:grid; gap:14px; text-align:left; border:0; padding:0; background:none; color:inherit; cursor:pointer; }
+.shelf-item > span { display:flex; align-items:center; gap:7px; }
+.book-cover { isolation:isolate; position:relative; overflow:hidden; display:grid; place-items:center; width:100%; aspect-ratio:4/5; border-radius:6px 14px 14px 6px; padding:18px 16px 18px 26px; color:white; background:var(--cover-colour); box-shadow:inset 13px 0 #0003, inset -6px 0 #0002, 4px 4px #ddceb1, 7px 7px #81795d, 11px 13px 18px #0002; transition:transform 200ms; }
+.shelf-item:hover .book-cover { transform:translateY(-4px) rotate(-1deg); }
+.book-cover:after { content:''; position:absolute; inset:10px 9px 10px 19px; border:1px solid #fff5; border-radius:2px 8px 8px 2px; pointer-events:none; }
+.book-cover.cover-linen { background-image:repeating-linear-gradient(90deg,#fff1 0 1px,transparent 1px 4px),repeating-linear-gradient(0deg,#fff1 0 1px,transparent 1px 3px); }
+.book-cover.cover-glow { background-image:radial-gradient(ellipse at 70% 15%,#e9ac76bd,transparent 65%),linear-gradient(30deg,#131527ca,transparent); }
+.book-cover.cover-paper { background-image:repeating-linear-gradient(0deg,#fff1 0 1px,transparent 1px 20px); }
+.book-cover img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:-1; }
+.book-cover span { padding:10px 13px; border-radius:5px; text-align:center; font-size:clamp(17px,2.2vw,30px); font-family:Georgia,serif; overflow-wrap:anywhere; background:#171719c9; }
+.cover-form .book-cover { width:min(160px,100%); justify-self:center; margin-bottom:8px; }
+.workspace .book-heading { margin-top:12px; margin-bottom:20px; padding:clamp(16px,2.4vw,26px); gap:14px; }
+.workspace .book-heading h1 { font-size:clamp(39px,5vw,75px); overflow-wrap:anywhere; }
+.book-heading .toolbar { flex-wrap:wrap; }
+.book-controls { display:grid; gap:12px; margin:0 0 18px; }
+.book-controls > .split { flex-wrap:wrap; gap:10px; }
+.book-controls .toolbar { flex-wrap:wrap; }
+.book-thumbnails { display:flex; gap:10px; overflow:auto; padding:4px 4px 10px; }
+.book-thumb { flex:0 0 90px; width:90px; text-align:left; background:var(--surface,#fffdf4); color:inherit; border:1px solid var(--line,#9c9a8e); border-radius:7px; padding:5px; cursor:pointer; }
+.book-thumb[aria-current] { outline:2px solid var(--accent,#57752d); }
+.book-thumb span { display:block; white-space:nowrap; text-overflow:ellipsis; overflow:hidden; font-size:11px; margin-top:3px; }
+.book-thumb .canvas { border-radius:2px; }
+.book-spread { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0; padding:5px; background:#4e5342; border-radius:10px; box-shadow:0 4px #827a5d,0 8px #bdb196,0 14px 18px #272a2333; perspective:1200px; }
+.book-spread .canvas { aspect-ratio:1.47; border-radius:4px 12px 12px 4px; margin:0; min-width:0; }
+.book-spread:not(.active-right) .book-active,.book-spread.active-right .book-preview { border-radius:12px 4px 4px 12px; }
+.book-spread .canvas::after { content:''; pointer-events:none; position:absolute; inset:0; box-shadow:inset 14px 0 15px -16px #2e261f; }
+.book-spread:not(.active-right) .book-active::after,.book-spread.active-right .book-preview::after { box-shadow:inset -16px 0 16px -17px #2e261f; }
+.book-active { transform-origin:right center; animation:open-book-page 320ms ease-out both; }
+.active-right .book-active { grid-column:2; transform-origin:left center; }
+.active-right .book-preview { grid-row:1; grid-column:1; }
+.book-spread .book-preview { filter:brightness(.95); pointer-events:none; }
+.book-endpaper { background:#e2dcc8; background-image:repeating-linear-gradient(45deg,#614c2011 0 1px,transparent 1px 8px); }
+@keyframes open-book-page { from { opacity:.5; transform:rotateY(-16deg); } to { opacity:1; transform:rotateY(0); } }
+.book-preview .canvas-object { cursor:default; }
+.object-sticker svg { display:block; width:100%; filter:drop-shadow(1px 2px 0 #fff9); }
+.object-video video,.inspector-video video,.editor-library video { width:100%; object-fit:cover; display:block; }
+.object-video video { pointer-events:none; }
+.layer-shape { display:block; aspect-ratio:1; background:var(--object-color,#ce9770); box-shadow:0 4px 10px #17171930; }
+.shape-circle { border-radius:50%; }
+.shape-arch { border-radius:50% 50% 5% 5% / 60% 60% 5% 5%; }
+.shape-diamond { clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%); }
+.sticker-library { padding:clamp(12px,2vw,20px); border:1px solid var(--line); background:var(--surface,#fffdf6); border-radius:14px; margin:12px 0; }
+.sticker-library > .split { flex-wrap:wrap; gap:8px; }
+.sticker-search { display:flex; align-items:center; gap:8px; }
+.sticker-search input { min-width:0; }
+.sticker-categories { display:flex; flex-wrap:wrap; gap:6px; margin:12px 0; }
+.sticker-categories .button { min-height:32px; padding:5px 9px; font-size:12px; }
+.sticker-categories [aria-pressed=true] { outline:2px solid var(--accent,#4c6749); }
+.sticker-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(112px,1fr)); gap:8px; max-height:400px; overflow:auto; }
+.sticker-tile { border:1px solid var(--line); border-radius:8px; padding:7px; }
+.sticker-place { color:inherit; width:100%; border:0; background:none; cursor:grab; display:grid; place-items:center; gap:4px; font-size:12px; padding:0; }
+.sticker-place svg { height:57px; width:57px; }
+.sticker-tile .text-button { font-size:11px; padding:0; }
+.sticker-tile .icon { width:30px; height:30px; }
+.sticker-preview { display:flex; align-items:center; flex-wrap:wrap; gap:10px; padding:8px; }
+.sticker-preview svg { width:74px; height:74px; }
+@media(max-width:760px) {
+  .book-spread { grid-template-columns:minmax(0,1fr); }
+  .active-right .book-active { grid-column:1; }
+  .book-spread .book-active { border-radius:6px; }
+  .book-spread .canvas::after { display:none; }
+  .book-spread .book-preview { display:none; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .book-active { animation:none; }
+  .book-cover { transition:none; }
+}
